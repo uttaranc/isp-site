@@ -1,4 +1,4 @@
-# Institutional Signal Press website (free Netlify version)
+# Writ & Ledger Books website (free Netlify version)
 
 ## One-time setup (about 20 minutes)
 1. Create a free GitHub account at github.com. Make a new repository called `isp-site` (Private is fine).
