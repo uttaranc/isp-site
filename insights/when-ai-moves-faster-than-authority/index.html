@@ -200,6 +200,35 @@ h2{font:400 clamp(26px,3.2vw,36px)/1.2 var(--serif);margin:0 0 12px}
 .fr{margin-top:36px;padding:20px 22px;background:var(--card);border:1px solid var(--rule);border-radius:3px}
 .fr .lbl{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 8px}
 .fr ul{margin:0;padding-left:18px}.fr li{font:15px/1.5 var(--sans)}
+
+/* sample reader */
+.rd{display:none}.rd.on{display:flex;flex-direction:column;position:fixed;inset:0;z-index:50;background:#f7f3ea;color:#1a1814}
+.rd.sepia{background:#f1e7d0;color:#3b2f1e}.rd.night{background:#141311;color:#e6dfd0}
+.rdbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 18px;background:#0b0b0b;color:#e9e2d2;flex:0 0 auto}
+.rdl{display:flex;align-items:center;gap:12px;min-width:0}.rdl img{width:30px;height:48px;object-fit:cover;border-radius:2px}
+.rdl b{display:block;font:500 16px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}.rdl span{display:block;font:12px var(--sans);color:#b9ae98}
+.rdc{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rdc button{background:transparent;border:1px solid #3a352d;color:#e9e2d2;font:600 13px var(--sans);padding:8px 11px;border-radius:3px;cursor:pointer}
+.rdc button:hover{border-color:var(--gold)}.rdc .rdx{font-size:20px;line-height:1;padding:5px 12px}
+.rdc .btn{padding:8px 14px;font-size:13px}.rdc .btn.rdbuy{background:var(--gold);border-color:var(--gold);color:#0b0b0b}.rdc .btn.ghost.rdbuy{background:transparent;color:var(--gold)}
+.rdprog{height:3px;background:rgba(125,90,30,.18);flex:0 0 auto}.rdprog i{display:block;height:100%;width:0;background:var(--gold-ink)}
+.rdtoc{display:none;position:absolute;top:72px;left:18px;z-index:2;background:#fffdf8;color:#1a1814;border:1px solid var(--rule);border-radius:4px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5);padding:10px 0;min-width:280px;max-width:90vw}
+.rdtoc.on{display:block}.rdtoc a{display:block;padding:9px 18px;font:15px var(--serif);color:inherit;text-decoration:none}.rdtoc a:hover{background:#f3ecdd}
+.rdscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.rdpage{max-width:680px;margin:0 auto;padding:56px 28px 90px;font-family:var(--serif);line-height:1.7}
+.rdpage p{margin:0 0 1em;text-align:justify;hyphens:auto}.rdpage h1,.rdpage h2,.rdpage h3{font-weight:400;line-height:1.25;text-align:center}
+.rdpage h1{font-size:1.9em;margin:0 0 .3em}.rdpage h2{font-size:1.5em;margin:2.4em 0 1em}.rdpage h3{font-size:1.15em;margin:1.8em 0 .6em;text-align:left;font-weight:600}
+.rdpage img{display:block;max-width:100%;height:auto;margin:1.6em auto;border-radius:2px}
+.rdpage blockquote{margin:1.2em 0;padding-left:1.1em;border-left:3px solid var(--gold-ink);font-style:italic}
+.rdpage ul,.rdpage ol{margin:0 0 1em 1.2em}.rdpage table{width:100%;border-collapse:collapse;font-size:.85em;margin:1.2em 0}.rdpage td,.rdpage th{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+.rdsec{border-top:1px solid rgba(125,90,30,.25);padding-top:1.4em;margin-top:2.6em}.rdsec:first-of-type{border-top:0;margin-top:0}
+.rdhead{text-align:center;padding:10px 0 34px;border-bottom:1px solid rgba(125,90,30,.25);margin-bottom:30px}
+.rdhead .k,.rdend .k{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 18px;text-align:center}
+.rdhead .s{font-style:italic;opacity:.75;text-align:center;margin:6px 0 0}.rdhead .a{font:13px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-top:20px}
+.rdend{text-align:center;margin-top:60px;padding:40px 24px;border:1px solid rgba(125,90,30,.3);border-radius:4px;background:rgba(255,253,248,.55)}
+.rd.night .rdend{background:rgba(255,255,255,.04)}.rdend h2{margin:0 0 .5em}.rdend .q{font-style:italic;text-align:center;opacity:.8}.rdend p{text-align:center}.rdend .buy{justify-content:center;display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.rd.night .rdpage a{color:var(--gold)}
+@media(max-width:700px){.rdl b{max-width:38vw}.rdc button[data-a=th]{display:none}.rdc .rdbuy{display:none}.rdpage{padding:34px 20px 70px}.rdpage p{text-align:left}}
 /* featured */
 .feature{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:48px;align-items:start}
 .feature .cover{max-width:300px}
@@ -316,6 +345,7 @@ footer a{color:#d9c99f}
     </div></section>
   </div>
 </main>
+<div id="reader" class="rd" role="dialog" aria-label="Book sample reader"></div>
 
 <section class="dark" id="newsletter"><div class="wrap" style="padding:64px 24px">
   <div class="nl">
@@ -343,7 +373,7 @@ let S,BK,UP,IN=[];
 const book=id=>BK.find(b=>b.id===id);
 const burl=b=>`/books/${b.id}/`;
 const TRI=()=>BK.filter(b=>b.series_number).sort((x,y)=>x.series_number-y.series_number);
-const sampleBtn=(b,cls='btn ghost')=>b.sample_url?`<a class="${cls}" href="${esc(b.sample_url)}" target="_blank" rel="noopener">Read a sample</a>`:'';
+const sampleBtn=(b,cls='btn ghost')=>b.sample_url?`<a class="${cls}" href="#read/${b.id}" data-read="${b.id}">Read sample</a>`:'';
 const live=b=>/available|out now/i.test((b.status||'')+(b.release||''));
 const pill=b=>`<span class="pill${live(b)?' live':''}">${esc(b.status)}</span>`;
 const fmts=b=>[['kindle_url','Kindle'],['paperback_url','Paperback'],['hardcover_url','Hardcover']].filter(([k])=>b[k]).map(([,n])=>n).join(' · ');
@@ -425,7 +455,7 @@ function bookPage(id){
      <p class="by">Uttaran Chakrabarti</p>
      ${on?`<div class="buybox"><span class="lbl">Buy on Amazon</span><div class="buy">${L.map(([k,n],j)=>`<a class="btn${j?' ghost':''}" target="_blank" rel="noopener" href="${esc(b[k])}">${n}</a>`).join('')}</div>${b.bn_url?`<p class="alt">Also at <a href="${esc(b.bn_url)}" target="_blank" rel="noopener">Barnes &amp; Noble</a></p>`:''}</div>`
         :`<div class="buybox"><span class="lbl">Not yet on sale</span><p class="meta" style="margin:6px 0 0">${b.release?esc(b.release)+'. ':''}<a href="#newsletter">Join the ledger</a> to hear when it is published.</p></div>`}
-     ${b.sample_url?`<div class="samplebox"><div><p class="lbl">Free sample</p><p>Read the opening pages${on?' before you buy':''}, as a PDF.</p></div>${sampleBtn(b,'btn')}</div>`:''}
+     ${b.sample_url?`<div class="samplebox"><div><p class="lbl">Free sample</p><p>Read the opening pages${on?' before you buy':''}, right here in your browser.</p></div>${sampleBtn(b,'btn')}</div>`:''}
      <p class="qlbl">The question</p><p class="q">${esc(b.question)}</p>
      <div class="desc">${paras(b.summary)}</div>
      ${id==='everyone-sells-the-same-ai'?'<p class="side"><a href="/appendix-h">Appendix H: full source list and dated updates &rarr;</a></p>':''}
@@ -464,6 +494,44 @@ function insightPage(id){const a=IN.find(x=>x.id===id); if(!a) return `<section 
    ${(a.further_reading||[]).length?`<div class="fr"><p class="lbl">Further reading</p><ul>${a.further_reading.map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label)}</a></li>`).join('')}</ul></div>`:''}
    ${rel.length?`<section class="bsec cat"><div class="shead"><h3>Books in this essay</h3><a href="/books/" class="all">All books &rarr;</a></div><div class="shelf">${rel.map(card).join('')}</div></section>`:''}
    <p class="meta" style="margin-top:40px">Views are the author's own, written in a personal capacity and independent of any employer.</p></article>`}
+
+/* ---------- sample reader (Amazon-style) ---------- */
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const RD={b:null,fs:+(LS.get('wl_fs')||19),theme:LS.get('wl_th')||'paper'};
+function openReader(id){const b=book(id); if(!b) return;
+  RD.b=b; const el=$('#reader'); el.className='rd on '+RD.theme; try{document.body.style.overflow='hidden'}catch(_){}
+  el.innerHTML=`<div class="rdbar"><div class="rdl"><img src="${b.cover}" alt=""><div><b>${esc(b.title)}</b><span>Free sample · Uttaran Chakrabarti</span></div></div>
+   <div class="rdc"><button data-a="toc" title="Contents">Contents</button><button data-a="sm" title="Smaller text">A&minus;</button><button data-a="lg" title="Larger text">A+</button><button data-a="th" title="Page colour">Aa</button>${buyLinks(b,'rdbuy')}<button data-a="x" class="rdx" title="Close">&times;</button></div></div>
+   <div class="rdprog"><i></i></div><div class="rdtoc"></div>
+   <div class="rdscroll"><article class="rdpage" style="font-size:${RD.fs}px"><p class="meta" style="text-align:center;padding:80px 0">Loading sample&hellip;</p></article></div>`;
+  fetch(`/samples-web/${id}.json`,{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+    const pg=el.querySelector('.rdpage');
+    pg.innerHTML=`<header class="rdhead"><p class="k">Free sample</p><h1>${esc(b.title)}</h1>${b.subtitle?`<p class="s">${esc(b.subtitle)}</p>`:''}<p class="a">Uttaran Chakrabarti</p></header>`+
+      d.sections.map((s,i)=>`<section class="rdsec" id="rd-${i}">${s.html}</section>`).join('')+
+      `<footer class="rdend"><p class="k">End of sample</p><h2>Keep reading ${esc(b.title)}</h2>${b.question?`<p class="q">${esc(b.question)}</p>`:''}
+       ${live(b)?`<div class="buy">${buyLinks(b)}</div>`:`<p>Coming soon. <a href="#newsletter" data-a="x">Join the ledger</a> to hear when it is published.</p>`}
+       <p style="margin-top:22px"><a href="${burl(b)}" data-a="x">About this book</a></p></footer>`;
+    el.querySelector('.rdtoc').innerHTML=d.sections.map((s,i)=>s.title&&s.title.length>2?`<a href="#" data-sec="${i}">${esc(s.title.replace(/\s*[\u2013\u2014]\s*/g,': '))}</a>`:'').join('');
+  }).catch(()=>{el.querySelector('.rdpage').innerHTML='<p class="meta" style="padding:80px 0;text-align:center">The sample could not be loaded. Please try again.</p>'});
+  const sc=el.querySelector('.rdscroll'); sc.onscroll=()=>{const p=sc.scrollTop/Math.max(1,sc.scrollHeight-sc.clientHeight);el.querySelector('.rdprog i').style.width=(p*100)+'%'};
+  if(window.gtag) gtag('event','read_sample',{book:id});
+}
+function closeReader(){const el=$('#reader'); el.className='rd'; el.innerHTML=''; document.body.style.overflow=''; try{if(location.hash.startsWith('#read/')) history.replaceState(null,'',location.pathname+(CUR&&!CUR.startsWith('#read')?CUR:''))}catch(_){}}
+const buyLinks=(b,cls='')=>{const L=[['kindle_url','Kindle'],['paperback_url','Paperback'],['hardcover_url','Hardcover']].filter(([k])=>b[k]);
+  return L.map(([k,n],j)=>`<a class="btn${j?' ghost':''} ${cls}" target="_blank" rel="noopener" href="${esc(b[k])}">${cls?'Buy ':''}${n}</a>`).join('')};
+document.addEventListener('click',e=>{try{
+  const r=e.target.closest&&e.target.closest('[data-read]'); if(r){e.preventDefault();e.stopImmediatePropagation();try{history.pushState(null,'','#read/'+r.dataset.read)}catch(_){}openReader(r.dataset.read);return}
+  const el=$('#reader'); if(!el||!el.classList.contains('on')) return;
+  const a=e.target.closest('[data-a],[data-sec]'); if(!a) return;
+  if(a.dataset.sec!==undefined){e.preventDefault();el.querySelector('#rd-'+a.dataset.sec).scrollIntoView({behavior:'smooth'});el.querySelector('.rdtoc').classList.remove('on');return}
+  const act=a.dataset.a, pg=el.querySelector('.rdpage');
+  if(act==='x'){ if(a.tagName==='BUTTON') e.preventDefault(); closeReader(); }
+  if(act==='toc'){el.querySelector('.rdtoc').classList.toggle('on')}
+  if(act==='sm'||act==='lg'){RD.fs=Math.max(15,Math.min(26,RD.fs+(act==='lg'?1:-1)));pg.style.fontSize=RD.fs+'px';LS.set('wl_fs',RD.fs)}
+  if(act==='th'){const T=['paper','sepia','night'];RD.theme=T[(T.indexOf(RD.theme)+1)%3];el.className='rd on '+RD.theme;LS.set('wl_th',RD.theme)}
+}catch(err){console.error(err)}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#reader')&&$('#reader').classList.contains('on')) closeReader()});
+addEventListener('popstate',()=>{if(location.hash.startsWith('#read/')) openReader(location.hash.slice(6)); else if($('#reader').classList.contains('on')) closeReader()});
 function organizations(){return `<section class="block org"><div class="wrap">
   <nav class="crumb"><a href="#/">Home</a><span>/</span>For organizations</nav>
   <p class="eyebrow" style="margin-top:26px">For organizations</p><h2>Books, talks and workshops for teams</h2>
@@ -501,7 +569,8 @@ function about(){return `<section class="block abt"><div class="wrap">
 
 let CUR='';
 function render(){
-  const PM=location.pathname.match(/^\/books\/([\w-]+)\/?$/), IM=location.pathname.match(/^\/insights\/([\w-]+)\/?$/); const H=CUR||location.hash||(PM?'#/book/'+PM[1]:IM?'#/insight/'+IM[1]:location.pathname.startsWith('/books')?'#/books':location.pathname.startsWith('/insights')?'#/insights':''); const [,v='',id]=H.split('/'); const view=v||'home';
+  if((CUR||location.hash).startsWith('#read/')&&!CUR){CUR=''}
+  const PM=location.pathname.match(/^\/books\/([\w-]+)\/?$/), IM=location.pathname.match(/^\/insights\/([\w-]+)\/?$/); const H=CUR||(location.hash.startsWith('#read/')?'':location.hash)||(PM?'#/book/'+PM[1]:IM?'#/insight/'+IM[1]:location.pathname.startsWith('/books')?'#/books':location.pathname.startsWith('/insights')?'#/insights':''); const [,v='',id]=H.split('/'); const view=v||'home';
   if(H==='#newsletter') return;
   document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
   document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.v===(view==='book'?'books':view==='insight'?'insights':view)));
@@ -520,7 +589,7 @@ Promise.all(['site','books','updates','insights'].map(n=>fetch('/data/'+n+'.json
   document.querySelectorAll('.mail').forEach(a=>{a.href='mailto:'+S.email;a.textContent=S.email});
   $('.nlb').textContent=S.newsletter_blurb;
   $('#foot').innerHTML=`© ${new Date().getFullYear()} Writ &amp; Ledger Books · ${esc(S.location||'')}<br><a href="#/contact">Contact</a> · <a href="#/updates">Updates and corrections</a> · <a href="/appendix-h">Appendix H</a>`;
-  render();
+  render(); if(location.hash.startsWith('#read/')) openReader(location.hash.slice(6));
 }).catch(()=>{$('#v-home').innerHTML='<section class="block"><div class="wrap"><p class="meta">The site content could not be loaded. Please refresh the page.</p></div></section>';$('#v-home').classList.add('on')});
 addEventListener('hashchange',()=>{CUR=location.hash;render()});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#/"]');if(!a)return;e.preventDefault();CUR=a.getAttribute('href');try{history.pushState(null,'',CUR)}catch(_){}render()});

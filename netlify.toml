@@ -31,3 +31,9 @@
   from = "/books/*"
   to = "/books/index.html"
   status = 200
+
+[[headers]]
+  for = "/samples-web/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-cache"
