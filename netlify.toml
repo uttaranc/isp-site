@@ -10,3 +10,8 @@
   from = "/appendix-h"
   to = "/everyone-sells-the-same-ai/appendix-h.html"
   status = 301
+
+[[headers]]
+  for = "/images/covers/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
