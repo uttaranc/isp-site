@@ -15,3 +15,19 @@
   for = "/images/covers/*"
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/samples/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "public, max-age=86400"
+
+[[redirects]]
+  from = "/insights/*"
+  to = "/insights/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/books/*"
+  to = "/books/index.html"
+  status = 200

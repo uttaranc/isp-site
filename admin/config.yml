@@ -5,6 +5,7 @@ backend:
   site_domain: writandledgerbooks.netlify.app
   base_url: https://api.netlify.com
 media_folder: images/uploads
+# samples uploaded through the Sample field go here too
 public_folder: /images/uploads
 site_url: https://writandledgerbooks.com
 collections:
@@ -52,6 +53,11 @@ collections:
         - the-agreement-gap
         - when-capital-acts
         - the-ai-choice
+        - the-end-of-advantage
+        - past-the-pilot
+        - the-machine-across-the-table
+        - the-missing-generation
+        - the-cost-of-believing
       - name: body
         label: Text (blank line between paragraphs)
         widget: text
@@ -103,6 +109,31 @@ collections:
         label: Hardcover store link
         widget: string
         required: false
+      - name: series
+        label: Series name (blank if none)
+        widget: string
+        required: false
+      - name: series_number
+        label: Number in series
+        widget: number
+        required: false
+        value_type: int
+      - name: series_hook
+        label: One-line hook for the trilogy band
+        widget: string
+        required: false
+      - name: sample_url
+        label: Sample PDF (Read a sample)
+        widget: file
+        required: false
+      - name: isbn
+        label: Paperback ISBN
+        widget: string
+        required: false
+      - name: bn_url
+        label: Barnes & Noble link
+        widget: string
+        required: false
   - name: site
     label: Imprint details
     file: data/site.json
@@ -128,3 +159,36 @@ collections:
     - name: newsletter_blurb
       label: Newsletter text
       widget: string
+    - name: ga_id
+      label: Google Analytics ID (G-XXXXXXX, blank to turn off)
+      widget: string
+      required: false
+  - name: insights
+    label: Insights and perspectives
+    file: data/insights.json
+    fields:
+    - name: insights
+      label: Essays
+      label_singular: essay
+      widget: list
+      summary: '{{fields.date}} · {{fields.title}}'
+      fields:
+      - {name: id, label: "Web address name (lowercase, hyphens, no spaces)", widget: string}
+      - {name: title, label: Title, widget: string}
+      - {name: date, label: Date, widget: datetime, format: YYYY-MM-DD, date_format: "MMMM D, YYYY", time_format: false}
+      - {name: series, label: Series, widget: string, required: false, default: The Value Creation Series}
+      - {name: dek, label: "One-line summary (shown on cards and LinkedIn)", widget: string}
+      - name: books
+        label: Books discussed
+        widget: select
+        multiple: true
+        required: false
+        options: [manufactured-value, who-authorised-this, when-capital-acts, everyone-sells-the-same-ai, the-end-of-advantage, the-agreement-gap, past-the-pilot, against-the-better-answer, the-ai-choice, the-machine-across-the-table, the-missing-generation, the-cost-of-believing]
+      - {name: body, label: "Text (blank line between paragraphs; '- ' for bullets; **bold** for the closing line; [[book-id]] links a book)", widget: text}
+      - name: further_reading
+        label: Further reading
+        widget: list
+        required: false
+        fields:
+        - {name: label, label: Label, widget: string}
+        - {name: url, label: Link, widget: string}
