@@ -1,6 +1,20 @@
 {
   "updates": [
     {
+      "title": "Everyone Sells the Same AI updated for re:Invent 2026",
+      "date": "2026-12-01",
+      "type": "Production",
+      "book": "everyone-sells-the-same-ai",
+      "body": "Before publication, Chapter 4 was updated for two AWS announcements made on December 1, 2026: smart routing in Amazon Bedrock and Amazon Bedrock Gateway, both in preview. The chapter now notes that the router can run in shadow mode on a firm's own traffic before it is switched on, the kind of test the book recommends. AWS reports early results of 40 to 50 percent lower inference cost at comparable quality, measured against always using the most capable model in a family. That is a vendor claim, and the chapter's advice stands: compare any router with the simplest arrangement that could do the same job, measured by the cost of an accepted result. No price had been published on that date. The final 315-page files have been submitted for print and Kindle."
+    },
+    {
+      "title": "The End of Advantage: final files submitted",
+      "date": "2026-12-01",
+      "type": "Production",
+      "book": "the-end-of-advantage",
+      "body": "The final print and Kindle files for The End of Advantage have been submitted. One paragraph was added to Chapter 11 before publication, drawing on announcements made at AWS re:Invent on December 1, 2026: AWS Context, now generally available, and Amazon Ergo, an open-weight model. In early testing reported by AWS, BBVA raised an agent's accuracy from 54 percent to 89 percent, and to 97 percent after corrections. These are vendor-reported results. The paragraph records them as counterevidence to the book's own argument: if organizing a company's knowledge becomes cheap for everyone, what stays scarce is the knowledge rivals cannot obtain and the corrections only a company's own work produces."
+    },
+    {
       "title": "Everyone Sells the Same AI: final files and the Appendix H source list",
       "date": "2026-11-07",
       "type": "Production",
