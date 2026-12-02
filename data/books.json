@@ -105,7 +105,7 @@
       "cover": "/images/covers/who-authorised-this.webp"
     },
     {
-      "release": "Kindle and paperback",
+      "release": "Kindle, paperback and hardcover",
       "kindle_url": "https://www.amazon.com/dp/B0HLYRQDYQ",
       "paperback_url": "https://www.amazon.com/dp/B0HM5CM38F",
       "hardcover_url": "https://www.amazon.com/dp/B0HM7PFRLM",
@@ -124,7 +124,7 @@
       "hardcover_url": "",
       "id": "the-agreement-gap",
       "title": "The Agreement Gap",
-      "subtitle": "Meaning, Context, and Judgment in the Age of Autonomous AI",
+      "subtitle": "Meaning, Context, and Judgement in the Age of Autonomous AI",
       "status": "Available on Amazon",
       "question": "How much shared meaning does a decision really need?",
       "summary": "Three teams ask the same question and get four different answers, one of them from a confident AI assistant. No catalog, semantic layer or AI platform can supply agreement on its own. This book offers Minimum Sufficient Context, a discipline for deciding how much shared meaning a decision really needs.",
