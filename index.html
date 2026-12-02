@@ -77,6 +77,75 @@ h2{font:400 clamp(26px,3.2vw,36px)/1.2 var(--serif);margin:0 0 12px}
 .pill{display:inline-block;font:600 12px var(--sans);padding:3px 8px;border-radius:999px;background:#efe6d3;color:#5a4214;margin-top:6px}
 .pill.live{background:#1f3a2a;color:#e3f1e7}
 
+
+/* catalogue */
+.cat .lede{max-width:640px}
+.shead{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:10px;margin:56px 0 0}
+.shead h3{font:400 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;margin:0;color:var(--gold-ink)}
+.shead span{font:13px var(--sans);color:var(--muted)}
+.cat .shelf{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:48px 34px;margin-top:32px}
+.cv{background:#ece5d6;padding:0;border-radius:3px}
+.book .t{font:500 18px/1.25 var(--serif);margin:18px 0 6px}
+.book .s{font:italic 14px/1.4 var(--serif);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book .f{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+.book .f.on{color:var(--gold-ink)}
+@media(max-width:640px){.cat .shelf{grid-template-columns:repeat(2,1fr);gap:36px 18px}.book .t{font-size:16px}}
+
+.soon{margin-top:44px;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font:italic 17px/1.6 var(--serif)}
+.soon .lbl{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);font-style:normal;margin-right:18px}
+.soon a{color:inherit;text-decoration:none}.soon a:hover{color:var(--gold-ink)}
+.soon .dot{margin:0 12px;color:var(--muted)}
+.feature .buy{margin-top:26px}
+
+/* book page */
+.bookpage{padding:36px 0 80px}
+.crumb{font:13px var(--sans);color:var(--muted)}.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--gold-ink)}.crumb span{margin:0 8px;opacity:.6}
+.bookpage .bookgrid{grid-template-columns:minmax(240px,340px) 1fr;gap:64px;margin-top:30px;align-items:start}
+.bcover{position:sticky;top:96px}
+.binfo{max-width:640px}
+.kicker,.qlbl,.buybox .lbl{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 12px}
+.binfo h1{font:400 clamp(32px,4.2vw,48px)/1.1 var(--serif);margin:0}
+.binfo .sub{font:italic 21px/1.4 var(--serif);color:var(--muted);margin:12px 0 0}
+.by{font:14px var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:20px 0 0}
+.buybox{margin:30px 0 8px;padding:20px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.buybox .buy{margin:4px 0 0}
+.qlbl{margin-top:34px}
+.binfo .q{margin:0 0 26px}
+.desc p{font:18px/1.7 var(--serif);margin:0 0 14px}
+.side{font:15px var(--sans);margin:18px 0 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--rule)}
+.facts dt{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:6px 0 0;font:16px var(--serif)}
+.bsec{margin-top:72px}
+.shead .all{font:13px var(--sans);text-decoration:none;color:var(--gold-ink)}
+@media(max-width:760px){.bookpage .bookgrid{grid-template-columns:1fr;gap:30px}.bcover{position:static;max-width:260px}.facts{grid-template-columns:1fr;gap:14px}}
+
+/* updates timeline */
+.upd .filter{display:flex;align-items:center;gap:14px;margin:30px 0 8px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.upd .filter label{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink)}
+.upd .filter select{font:15px var(--serif);padding:8px 10px;border:1px solid var(--rule);background:transparent;border-radius:3px;min-width:260px}
+.tl article{display:grid;grid-template-columns:150px 1fr;gap:6px 34px;padding:32px 0}
+.tl article .meta{grid-row:1/4;font:600 11px/1.8 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+.tl article .meta a{display:block;color:var(--muted);letter-spacing:.04em;text-transform:none;font:italic 14px/1.4 var(--serif);text-decoration:none;margin-top:6px}
+.tl article h3{margin-top:0}
+.tl article>*:not(.meta){grid-column:2}
+.tl article p{max-width:680px}
+/* about */
+.abthead{display:grid;grid-template-columns:120px 1fr;gap:40px;align-items:start;margin-top:30px}
+.abtmark{width:120px;height:auto;border-radius:3px}
+.abtsplit{margin-top:54px;gap:34px}
+.abtsplit .pillar{border-top:2px solid var(--gold-ink);padding-top:18px}
+.princ{list-style:none;counter-reset:p;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}
+.princ li{counter-increment:p;font:17px/1.6 var(--serif);padding-left:44px;position:relative}
+.princ li:before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:2px;font:600 13px var(--sans);color:var(--gold-ink);letter-spacing:.08em}
+.princ b{font-weight:600;display:block}
+.author{max-width:680px;margin-top:22px}.author h3{font:400 26px var(--serif);margin:0 0 10px}.author p{font:17px/1.65 var(--serif)}
+/* contact */
+.cfacts{margin:30px 0 0;display:grid;gap:18px}
+.cfacts div{border-top:1px solid var(--rule);padding-top:14px}
+.cfacts dt{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
+.cfacts dd{margin:6px 0 0;font:16px/1.5 var(--serif);color:var(--muted)}
+@media(max-width:760px){.tl article{grid-template-columns:1fr}.tl article .meta{grid-row:auto}.tl article>*:not(.meta){grid-column:1}.abthead{grid-template-columns:1fr}.princ{grid-template-columns:1fr}.upd .filter{flex-wrap:wrap}.upd .filter select{min-width:0;width:100%}}
 /* featured */
 .feature{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:48px;align-items:start}
 .feature .cover{max-width:300px}
@@ -162,9 +231,15 @@ footer a{color:#d9c99f}
   <div class="view" id="v-contact">
     <section class="block"><div class="wrap contact">
       <div>
-        <p class="eyebrow">Contact and press</p>
+        <nav class="crumb"><a href="#/">Home</a><span>/</span>Contact</nav>
+        <p class="eyebrow" style="margin-top:26px">Contact and press</p>
         <h2>Review copies, interviews, speaking, rights</h2>
-        <p class="lede">Write to <a class="mail" href="#"></a>, or use the form. Messages come straight to the author.</p>
+        <p class="lede">Write to <a class="mail" href="#"></a>, or use the form. Messages come straight to the author, usually answered within a few working days.</p>
+        <dl class="cfacts">
+          <div><dt>Press and interviews</dt><dd>Podcasts, articles and panels on AI, authority and capital.</dd></div>
+          <div><dt>Review copies</dt><dd>Digital review copies for journalists, reviewers and educators.</dd></div>
+          <div><dt>Corrections</dt><dd>Found an error? Tell us; corrections are dated on the Updates page.</dd></div>
+        </dl>
       </div>
       <form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
         <input type="hidden" name="form-name" value="contact">
@@ -205,7 +280,8 @@ let S,BK,UP;
 const book=id=>BK.find(b=>b.id===id);
 const live=b=>/available|out now/i.test((b.status||'')+(b.release||''));
 const pill=b=>`<span class="pill${live(b)?' live':''}">${esc(b.status)}</span>`;
-const card=b=>`<a class="book" href="#/book/${b.id}"><img class="cover" loading="lazy" src="${b.cover}" alt="Cover of ${esc(b.title)}"><div class="t">${esc(b.title)}</div>${pill(b)}</a>`;
+const fmts=b=>[['kindle_url','Kindle'],['paperback_url','Paperback'],['hardcover_url','Hardcover']].filter(([k])=>b[k]).map(([,n])=>n).join(' · ');
+const card=b=>`<a class="book" href="#/book/${b.id}"><div class="cv"><img class="cover" loading="lazy" src="${b.cover}" alt="Cover of ${esc(b.title)}"></div><div class="t">${esc(b.title)}</div>${b.subtitle?`<div class="s">${esc(b.subtitle)}</div>`:''}<div class="f${live(b)?' on':''}">${live(b)?esc(fmts(b)):'Forthcoming'}</div></a>`;
 const post=p=>{const b=book(p.book);return `<article><div class="meta">${fmt(p.date)} · ${esc(p.type)}${b?` · <a href="#/book/${b.id}">${esc(b.title)}</a>`:''}</div><h3>${esc(p.title)}</h3>${paras(p.body)}</article>`};
 const buy=b=>{const L=[['kindle_url','Kindle'],['paperback_url','Paperback'],['hardcover_url','Hardcover']].filter(([k])=>b[k]);
   return L.length?`<div class="buy">${L.map(([k,n],i)=>`<a class="btn${i?' ghost':''}" target="_blank" rel="noopener" href="${esc(b[k])}">Buy ${n}</a>`).join('')}</div>`
@@ -221,10 +297,13 @@ function home(){
     <div class="cta"><a class="btn gold" href="#/books">See the list</a><a class="btn gold" href="#newsletter">Join the ledger</a></div>
   </div></section>
 
-  <section class="block"><div class="wrap">
+  <section class="block cat"><div class="wrap">
     <p class="eyebrow">The list</p><h2>Twelve books, one argument</h2>
-    <p class="lede">Each title owns a single central question, so the books add to each other instead of repeating each other.</p>
-    <div class="shelf">${BK.map(card).join('')}</div>
+    <p class="lede">Each title owns a single central question, so the books build on each other instead of repeating each other.</p>
+    <div class="shead"><h3>Available now</h3><span>${BK.filter(live).length} titles</span></div>
+    <div class="shelf">${BK.filter(live).map(card).join('')}</div>
+    ${BK.filter(b=>!live(b)).length?`<div class="soon"><span class="lbl">Forthcoming</span>${BK.filter(b=>!live(b)).map(b=>`<a href="#/book/${b.id}">${esc(b.title)}</a>`).join('<span class="dot">·</span>')}</div>`:''}
+    <p style="margin-top:34px"><a class="btn ghost" href="#/books">See the full list</a></p>
   </div></section>
 
   <section class="block"><div class="wrap feature">
@@ -235,7 +314,7 @@ function home(){
       <p class="q">${esc(f.question)}</p>
       <p class="lede">Every AI vendor can demonstrate what looks like the same result, but they are not selling the same thing. Capital markets and private equity are among the toughest buyers of AI; this book uses their cases to give every buyer a way to tell the difference. Each choice ends in one of six verdicts.</p>
       <ul class="verdicts"><li>BUY</li><li>BUILD</li><li>REUSE</li><li>COMBINE</li><li>DEFER</li><li>REJECT</li></ul>
-      <p style="margin-top:26px"><a class="btn" href="#/book/${f.id}">About the book</a> <a class="btn ghost" href="/appendix-h">Appendix H sources</a></p>
+      ${buy(f)}<p style="margin-top:14px"><a class="btn ghost" href="#/book/${f.id}">About the book</a> <a class="btn ghost" href="/appendix-h">Appendix H sources</a></p>
     </div>
   </div></section>
 
@@ -246,28 +325,63 @@ function home(){
 
   <section class="block"><div class="wrap">
     <p class="eyebrow">From the desk</p><h2>Latest updates</h2>
-    <div class="feed">${UP.slice(0,2).map(post).join('')||'<p class="meta">No updates yet.</p>'}</div>
+    <div class="feed">${UP.slice(0,3).map(post).join('')||'<p class="meta">No updates yet.</p>'}</div>
     <p style="margin-top:12px"><a class="btn ghost" href="#/updates">All updates</a></p>
   </div></section>`;
 }
-function books(){return `<section class="block"><div class="wrap"><p class="eyebrow">The list</p><h2>Books</h2><p class="lede">${esc(S.about)}</p><div class="shelf">${BK.map(card).join('')}</div></div></section>`}
+function books(){const A=BK.filter(live),F=BK.filter(b=>!live(b));
+  return `<section class="block cat"><div class="wrap"><p class="eyebrow">The list</p><h2>Books</h2>
+  <p class="lede">Twelve books, one argument: how institutions keep authority, capital and judgement under control when machines can decide, act and spend.</p>
+  <div class="shead"><h3>Available now</h3><span>${A.length} titles</span></div><div class="shelf">${A.map(card).join('')}</div>
+  ${F.length?`<div class="shead"><h3>Forthcoming</h3><span>${F.length} titles</span></div><div class="shelf">${F.map(card).join('')}</div>`:''}
+  </div></section>`}
 function bookPage(id){
   const b=book(id); if(!b) return `<section class="block"><div class="wrap"><p class="meta">That book isn't in the catalogue. <a href="#/books">See all books</a>.</p></div></section>`;
-  const mine=UP.filter(p=>p.book===id);
-  return `<div class="wrap bookpage"><a class="back" href="#/books">&larr; All books</a>
-   <div class="bookgrid"><div><img class="cover" src="${b.cover}" alt="Cover of ${esc(b.title)}"></div>
-   <div><h1>${esc(b.title)}</h1>${b.subtitle?`<p class="sub">${esc(b.subtitle)}</p>`:''}<div style="margin-top:14px">${pill(b)}</div>
-   <p class="q">${esc(b.question)}</p><div class="feed"><p>${linkify(b.summary)}</p></div>${buy(b)}
-   ${id==='everyone-sells-the-same-ai'?'<p><a href="/appendix-h">Appendix H: full source list and updates &rarr;</a></p>':''}</div></div>
-   <section style="padding:48px 0 0;border:0"><h2 style="font-size:26px">Updates on this book</h2><div class="feed">${mine.map(post).join('')||'<p class="meta">No updates posted for this book yet.</p>'}</div></section></div>`;
+  const mine=UP.filter(p=>p.book===id), on=live(b);
+  const L=[['kindle_url','Kindle'],['paperback_url','Paperback'],['hardcover_url','Hardcover']].filter(([k])=>b[k]);
+  const i=BK.indexOf(b), more=BK.filter(x=>x!==b&&live(x)).slice(0).sort((x,y)=>Math.abs(BK.indexOf(x)-i)-Math.abs(BK.indexOf(y)-i)).slice(0,4);
+  return `<div class="wrap bookpage">
+   <nav class="crumb"><a href="#/">Home</a><span>/</span><a href="#/books">Books</a><span>/</span>${esc(b.title)}</nav>
+   <div class="bookgrid">
+    <div class="bcover"><img class="cover" src="${b.cover}" alt="Cover of ${esc(b.title)}"></div>
+    <div class="binfo">
+     <p class="kicker">${on?'Available now':'Forthcoming'}</p>
+     <h1>${esc(b.title)}</h1>${b.subtitle?`<p class="sub">${esc(b.subtitle)}</p>`:''}
+     <p class="by">Uttaran Chakrabarti</p>
+     ${on?`<div class="buybox"><span class="lbl">Buy on Amazon</span><div class="buy">${L.map(([k,n],j)=>`<a class="btn${j?' ghost':''}" target="_blank" rel="noopener" href="${esc(b[k])}">${n}</a>`).join('')}</div></div>`
+        :`<div class="buybox"><span class="lbl">Not yet on sale</span><p class="meta" style="margin:6px 0 0">${b.release?esc(b.release)+'. ':''}<a href="#newsletter">Join the ledger</a> to hear when it is published.</p></div>`}
+     <p class="qlbl">The question</p><p class="q">${esc(b.question)}</p>
+     <div class="desc">${paras(b.summary)}</div>
+     ${id==='everyone-sells-the-same-ai'?'<p class="side"><a href="/appendix-h">Appendix H: full source list and dated updates &rarr;</a></p>':''}
+     <dl class="facts"><div><dt>Formats</dt><dd>${on?esc(L.map(([,n])=>n).join(', ')):'Forthcoming'}</dd></div><div><dt>Publisher</dt><dd>Writ &amp; Ledger Books</dd></div></dl>
+    </div>
+   </div>
+   <section class="bsec"><div class="shead"><h3>Updates and corrections</h3><span>${mine.length||'None yet'}</span></div><div class="feed">${mine.map(post).join('')||'<p class="meta" style="padding:22px 0">No updates posted for this book yet. Corrections, when there are any, will be dated here.</p>'}</div></section>
+   ${more.length?`<section class="bsec cat"><div class="shead"><h3>More from the list</h3><a href="#/books" class="all">All books &rarr;</a></div><div class="shelf">${more.map(card).join('')}</div></section>`:''}
+  </div>`;
 }
-function updates(){return `<section class="block"><div class="wrap"><p class="eyebrow">From the desk</p><h2>Updates and corrections</h2>
-  <p class="lede">Release news, production notes and dated corrections. Nothing is quietly edited after the fact.</p>
-  <div class="filter"><label for="flt">Show updates for</label><select id="flt"><option value="">All books and imprint news</option>${BK.map(b=>`<option value="${b.id}">${esc(b.title)}</option>`).join('')}</select></div>
-  <div class="feed" id="feed"></div></div></section>`}
-function about(){return `<section class="block"><div class="wrap split" style="align-items:start">
-  <div><p class="eyebrow">About the imprint</p><h2>Writ &amp; Ledger Books</h2><p class="lede">${esc(S.about)}</p></div>
-  <div class="pillar"><h3>${esc(S.author)}</h3><p>Every book on the list is written by ${esc(S.author)}, who works at the intersection of enterprise architecture, financial services, cloud, data and AI. The books are written in a personal capacity and are independent of any employer.</p><p style="margin-top:16px"><a href="#/contact">Get in touch</a></p></div>
+function updates(){return `<section class="block upd"><div class="wrap">
+  <nav class="crumb"><a href="#/">Home</a><span>/</span>Updates</nav>
+  <p class="eyebrow" style="margin-top:26px">From the desk</p><h2>Updates and corrections</h2>
+  <p class="lede">Release news, production notes and dated corrections. Nothing is quietly edited after the fact: when a fact in a book changes, the change is recorded here with its date.</p>
+  <div class="filter"><label for="flt">Show</label><select id="flt"><option value="">All books and imprint news</option>${BK.map(b=>`<option value="${b.id}">${esc(b.title)}</option>`).join('')}</select></div>
+  <div class="feed tl" id="feed"></div></div></section>`}
+function about(){return `<section class="block abt"><div class="wrap">
+  <nav class="crumb"><a href="#/">Home</a><span>/</span>About</nav>
+  <div class="abthead"><img src="/images/mark.jpg" alt="" class="abtmark"><div><p class="eyebrow">About the imprint</p><h2>Writ &amp; Ledger Books</h2><p class="lede">${esc(S.about)}</p></div></div>
+  <div class="split abtsplit">
+    <div class="pillar"><p class="kicker">The writ</p><p>The written authority to act. Who holds it when software can decide, commit and spend, and how an institution proves it was given.</p></div>
+    <div class="pillar"><p class="kicker">The ledger</p><p>The record of what that authority cost. Where value is really made or lost, and the evidence a board should ask for before it believes either.</p></div>
+  </div>
+  <div class="shead"><h3>How the books are made</h3><span></span></div>
+  <ol class="princ">
+   <li><b>One question per book.</b> Each title owns a single central question, so the list builds an argument instead of repeating itself.</li>
+   <li><b>Sources you can check.</b> Claims rest on published, first-party documents, cited by date. Where a source could not be read, the book says so.</li>
+   <li><b>Dated corrections.</b> When a fact changes after publication, the change is posted on the Updates page with its date.</li>
+   <li><b>Vendor claims stay vendor claims.</b> Reported results are labelled as reported, and tested against the simplest alternative.</li>
+  </ol>
+  <div class="shead"><h3>The author</h3><span></span></div>
+  <div class="author"><h3>${esc(S.author)}</h3><p>${esc(S.author)} works at the intersection of enterprise architecture, financial services, cloud, data and AI, and has spent more than twenty years helping regulated institutions adopt new technology without losing control of it. The books are written in a personal capacity and are independent of any employer.</p><p><a class="btn ghost" href="#/contact">Get in touch</a> <a class="btn ghost" href="#/books">See the books</a></p></div>
   </div></section>`}
 
 let CUR='';
