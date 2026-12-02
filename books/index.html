@@ -195,6 +195,7 @@ h2{font:400 clamp(26px,3.2vw,36px)/1.2 var(--serif);margin:0 0 12px}
 .essay .by{font:14px var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:22px 0 0;padding-bottom:26px;border-bottom:1px solid var(--rule)}
 .ebody{margin-top:30px}.ebody p,.ebody li{font:19px/1.75 var(--serif)}.ebody p{margin:0 0 20px}
 .ebody ul{margin:0 0 24px;padding-left:22px}.ebody li{margin-bottom:6px}
+.ebody h3.eh{font:600 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);margin:38px 0 14px}
 .ebody strong{font-weight:600;display:block;margin-top:30px;font-size:21px;border-left:3px solid var(--gold-ink);padding-left:16px}
 .fr{margin-top:36px;padding:20px 22px;background:var(--card);border:1px solid var(--rule);border-radius:3px}
 .fr .lbl{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 8px}
@@ -472,7 +473,8 @@ function updates(){return `<section class="block upd"><div class="wrap">
 
 const iurl=a=>`/insights/${a.id}/`;
 const md=t=>String(t||'').split(/\n{2,}/).map(p=>{
-  const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[\[([\w-]+)\]\]/g,(m,id)=>{const b=book(id);return b?`<a href="${burl(b)}"><i>${esc(b.title)}</i></a>`:id});
+  const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/\[\[([\w-]+)\]\]/g,(m,id)=>{const b=book(id);return b?`<a href="${burl(b)}"><i>${esc(b.title)}</i></a>`:id});
+  if(/^### /.test(p)) return `<h3 class="eh">${inl(p.replace(/^### /,''))}</h3>`;
   if(/^- /m.test(p)) return '<ul>'+p.split('\n').map(l=>`<li>${inl(l.replace(/^- /,''))}</li>`).join('')+'</ul>';
   return `<p>${inl(p)}</p>`}).join('');
 const icard=a=>`<a class="icard" href="${iurl(a)}"><span class="im">${fmt(a.date)}${a.series?' · '+esc(a.series):''}</span><span class="it">${esc(a.title)}</span><span class="id">${esc(a.dek||'')}</span><span class="ir">Read the essay &rarr;</span></a>`;
@@ -556,7 +558,9 @@ function about(){return `<section class="block abt"><div class="wrap">
   <div class="shead"><h3>The author</h3><span></span></div>
   <div class="author2"><img src="/images/author.jpg" alt="Uttaran Chakrabarti" class="aphoto" loading="lazy">
    <div><h3>${esc(S.author)}</h3>
-   <p>${esc(S.author)} is a Client Director at Amazon Web Services for Capital Markets and Private Equity, with more than twenty years across financial services and enterprise technology, including digital transformation work at Cisco. He is the author of <i>Manufactured Value</i>, <i>Who Authorised This?</i> and <i>When Capital Acts</i>, the books of The Authority Trilogy, and of eight further titles on AI, authority and judgement. He lives in New Jersey with his family.</p>
+   <p>${esc(S.author)} has spent more than twenty years working where technology meets the economics of large, highly regulated institutions. At Amazon Web Services he works with investment firms, banks and their portfolio companies on the practical adoption of cloud, data and artificial intelligence, from early experiments to systems trusted with real decisions. Before that he led AWS work with power and utility companies, an industry where reliability, regulation and public accountability shape every technology decision, and earlier, at Cisco, he spent years with financial services institutions, leading digital transformation across their businesses.</p>
+   <p>Across those industries, and as AI moved from answering questions to taking actions, he became less interested in what a new technology could do than in what it quietly changed inside an organization: who decides, who is allowed to act, and who answers when something goes wrong. That question runs through all of his books, from The Authority Trilogy, <i>Manufactured Value</i>, <i>Who Authorised This?</i> and <i>When Capital Acts</i>, to nine further titles on AI, evidence and institutional judgement.</p>
+   <p>He is a musician, motorcyclist and golfer, and lives in New Jersey with his family.</p>
    <p class="meta">The books are written in a personal capacity and are independent of any employer.</p>
    <p><a class="btn ghost" href="#/contact">Get in touch</a> <a class="btn ghost" href="/books/">See the books</a></p></div>
   </div>
