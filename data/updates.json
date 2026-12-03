@@ -1,6 +1,13 @@
 {
   "updates": [
     {
+      "title": "Claude Fable: Appendix H January 1 verdict withdrawn, and an on premises option",
+      "date": "2026-12-03",
+      "type": "News",
+      "book": "everyone-sells-the-same-ai",
+      "body": "This entry corrects Appendix H and updates Chapter 3 for readers of earlier printings. Later printings carry both changes.\n\nAppendix H, row 1c, says Claude Fable on Amazon Bedrock is DEFER on the published documents to December 31, 2026 and NOT ELIGIBLE from January 1, 2027. That verdict is withdrawn. The provider documents no longer give a December 31, 2026 end date for zero retention under Anthropic's Enterprise Frontier Safeguards, which entered public beta on November 23, 2026. Row 1c is now DEFER on the published documents, with no change on January 1. Gate 3 stays open until your firm has its eligibility in writing. The matrix now has 15 rows and 105 cells: 55 PASS, 46 UNVERIFIED and 4 FAIL.\n\nChapter 3 rejects Fable for private-side material because its developer requires thirty days of retention unless the firm holds an exception. On December 2, 2026, AWS and Anthropic announced that Claude models, including Fable, can run in AWS AI Factories inside a customer's own data center, with prompts and outputs kept on premises by default. Anthropic says Fable access will vary by geography. Chapter 3 now treats this as a reopening condition met, and Appendix H adds it as row 1g, DEFER on the published documents. The cloud verdict for the chapter's fictional firm stays REJECT until it holds written confirmation that it qualifies for the safeguards.\n\nWhat to do: if your firm qualifies for the safeguards, or can use the on premises arrangement, run the test again for that arrangement. Get the retention terms in writing and confirm who can read content. The contract governs. The updated Appendix H, with all three tables, is posted at writandledgerbooks.com/appendix-h.\n\nSources: Anthropic, \"Data retention practices for Covered Models,\" accessed December 3, 2026. AWS, \"Amazon Bedrock data retention,\" accessed December 3, 2026. Anthropic, \"Zero data retention with Enterprise Frontier Safeguards is now in beta,\" November 23, 2026. Amazon, \"AWS and Anthropic extend partnership to help even more organizations expand their use of AI,\" December 2, 2026. Anthropic, \"New ways to build with Claude on AWS,\" December 2026."
+    },
+    {
       "title": "Everyone Sells the Same AI updated for re:Invent 2026",
       "date": "2026-12-01",
       "type": "Production",
