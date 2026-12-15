@@ -57,6 +57,8 @@ collections:
         - past-the-pilot
         - the-machine-across-the-table
         - the-missing-generation
+        - when-people-need-you-less
+        - the-regulated-yes
         - the-cost-of-believing
       - name: body
         label: Text (blank line between paragraphs)
@@ -109,6 +111,20 @@ collections:
         label: Hardcover store link
         widget: string
         required: false
+      - name: toolkit_url
+        label: Companion toolkit page (optional, e.g. /regulated-yes-toolkit/)
+        widget: string
+        required: false
+      - name: shelf
+        label: Shelf on the Books page
+        widget: select
+        required: false
+        options:
+        - {label: "The Authority Trilogy", value: "trilogy"}
+        - {label: "For AI buyers and investors", value: "buyers"}
+        - {label: "For leaders and teams", value: "leaders"}
+        - {label: "For enterprise sellers", value: "sellers"}
+        - {label: "Start here: AI literacy", value: "start"}
       - name: series
         label: Series name (blank if none)
         widget: string
