@@ -37,3 +37,8 @@
   [headers.values]
     X-Robots-Tag = "noindex"
     Cache-Control = "no-cache"
+
+[[redirects]]
+  from = "/regulated-yes-toolkit"
+  to = "/regulated-yes-toolkit/index.html"
+  status = 200

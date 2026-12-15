@@ -378,7 +378,7 @@ const fmts=b=>[['kindle_url','Kindle'],['paperback_url','Paperback'],['hardcover
 const card=b=>`<a class="book" href="${burl(b)}"><div class="cv"><img class="cover" loading="lazy" src="${b.cover}" alt="Cover of ${esc(b.title)}">${b.series_number?`<span class="ser">Book ${b.series_number}</span>`:''}</div><div class="t">${esc(b.title)}</div>${b.subtitle?`<div class="s">${esc(b.subtitle)}</div>`:''}<div class="f${live(b)?' on':''}">${live(b)?esc(fmts(b)):'Forthcoming'}</div></a>`;
 const post=p=>{const b=book(p.book);return `<article><div class="meta">${fmt(p.date)} · ${esc(p.type)}${b?` · <a href="${burl(b)}">${esc(b.title)}</a>`:''}</div><h3>${esc(p.title)}</h3>${paras(p.body)}</article>`};
 const buy=b=>{const L=[['kindle_url','Kindle'],['paperback_url','Paperback'],['hardcover_url','Hardcover']].filter(([k])=>b[k]);
-  return L.length?`<div class="buy">${L.map(([k,n],i)=>`<a class="btn${i?' ghost':''}" target="_blank" rel="noopener" href="${esc(b[k])}">Buy ${n}</a>`).join('')}</div>`
+  return L.length?`<div class="buy">${L.map(([k,n],i)=>`<a class="btn${i?' ghost':''}" target="_blank" rel="noopener" href="${esc(b[k])}">Buy ${n}</a>`).join('')}</div>${(!b.hardcover_url&&/hardcover forthcoming/i.test(b.release||''))?'<p class="meta" style="margin:10px 0 0">Hardcover: forthcoming.</p>':''}`
   :`<p class="meta" style="margin:22px 0">${b.release?esc(b.release)+'. ':''}Not yet on sale. <a href="#newsletter">Join the ledger</a> to hear when it is.</p>`};
 
 function home(){
@@ -451,7 +451,7 @@ function bookPage(id){
      <p class="kicker">${b.series_number?`${esc(b.series)} · Book ${b.series_number} of 3`:(on?'Available now':'Forthcoming')}</p>
      <h1>${esc(b.title)}</h1>${b.subtitle?`<p class="sub">${esc(b.subtitle)}</p>`:''}
      <p class="by">Uttaran Chakrabarti</p>
-     ${on?`<div class="buybox"><span class="lbl">Buy on Amazon</span><div class="buy">${L.map(([k,n],j)=>`<a class="btn${j?' ghost':''}" target="_blank" rel="noopener" href="${esc(b[k])}">${n}</a>`).join('')}</div>${b.bn_url?`<p class="alt">Also at <a href="${esc(b.bn_url)}" target="_blank" rel="noopener">Barnes &amp; Noble</a></p>`:''}</div>`
+     ${on?`<div class="buybox"><span class="lbl">Buy on Amazon</span><div class="buy">${L.map(([k,n],j)=>`<a class="btn${j?' ghost':''}" target="_blank" rel="noopener" href="${esc(b[k])}">${n}</a>`).join('')}</div>${(!b.hardcover_url&&/hardcover forthcoming/i.test(b.release||''))?'<p class="alt">Hardcover: forthcoming.</p>':''}${b.bn_url?`<p class="alt">Also at <a href="${esc(b.bn_url)}" target="_blank" rel="noopener">Barnes &amp; Noble</a></p>`:''}</div>`
         :`<div class="buybox"><span class="lbl">Not yet on sale</span><p class="meta" style="margin:6px 0 0">${b.release?esc(b.release)+'. ':''}<a href="#newsletter">Join the ledger</a> to hear when it is published.</p></div>`}
      ${b.sample_url?`<div class="samplebox"><div><p class="lbl">Free sample</p><p>Read the opening pages${on?' before you buy':''}, right here in your browser.</p></div>${sampleBtn(b,'btn')}</div>`:''}
      <p class="qlbl">The question</p><p class="q">${esc(b.question)}</p>
