@@ -42,3 +42,18 @@
   from = "/regulated-yes-toolkit"
   to = "/regulated-yes-toolkit/index.html"
   status = 200
+
+[[redirects]]
+  from = "/machine-lab"
+  to = "/machine-lab/index.html"
+  status = 200
+
+[[headers]]
+  for = "/machine-lab"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/machine-lab/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -111,10 +111,6 @@ collections:
         label: Hardcover store link
         widget: string
         required: false
-      - name: toolkit_url
-        label: Companion toolkit page (optional, e.g. /regulated-yes-toolkit/)
-        widget: string
-        required: false
       - name: shelf
         label: Shelf on the Books page
         widget: select

@@ -61,10 +61,10 @@
       "shelf": "trilogy"
     },
     {
-      "release": "Kindle and paperback; hardcover forthcoming",
+      "release": "Kindle, paperback and hardcover",
       "kindle_url": "https://www.amazon.com/dp/B0HQ7JMZNP",
       "paperback_url": "https://www.amazon.com/dp/B0HVBRCRSK",
-      "hardcover_url": "",
+      "hardcover_url": "https://www.amazon.com/dp/B0HX3576RB",
       "id": "everyone-sells-the-same-ai",
       "title": "Everyone Sells the Same AI",
       "subtitle": "What Capital Markets and Private Equity Teach Every AI Buyer",
@@ -201,10 +201,10 @@
       "shelf": "leaders"
     },
     {
-      "release": "Kindle; paperback and hardcover forthcoming",
+      "release": "Kindle, paperback and hardcover",
       "kindle_url": "https://www.amazon.com/dp/B0HW9KM4DH",
-      "paperback_url": "",
-      "hardcover_url": "",
+      "paperback_url": "https://www.amazon.com/dp/B0HX4196K6",
+      "hardcover_url": "https://www.amazon.com/dp/B0HX3DQ4V9",
       "id": "the-regulated-yes",
       "title": "The Regulated Yes",
       "subtitle": "Selling When the Answer Starts at No",
@@ -218,8 +218,7 @@
       "sample_url": "/samples/the-regulated-yes-sample.pdf",
       "isbn": "979-8-9831904-2-9",
       "bn_url": "",
-      "shelf": "sellers",
-      "toolkit_url": "/regulated-yes-toolkit/"
+      "shelf": "sellers"
     },
     {
       "release": "Kindle, paperback and hardcover",
@@ -246,10 +245,30 @@
       "kindle_url": "",
       "paperback_url": "",
       "hardcover_url": "",
+      "id": "building-the-machine-across-the-table",
+      "title": "Building the Machine Across the Table",
+      "subtitle": "How to Design Agents That Negotiate for Your Firm",
+      "status": "Coming soon",
+      "question": "What may your firm's agent promise when it negotiates on your behalf?",
+      "summary": "Your firm's agent can negotiate. The harder question is what it may promise. Picking up where The Machine Across the Table left off, this book follows one securities firm as it designs, tests and runs an agent that negotiates on its behalf, from a pilot that went wrong to a board review two years later.",
+      "cover": "/images/covers/building-the-machine-across-the-table.webp",
+      "series": "",
+      "series_number": "",
+      "series_hook": "",
+      "sample_url": "/samples-web/building-the-machine-across-the-table.json",
+      "isbn": "",
+      "bn_url": "",
+      "shelf": "buyers"
+    },
+    {
+      "release": "Kindle and paperback",
+      "kindle_url": "https://www.amazon.com/dp/B0HW9MP81G",
+      "paperback_url": "https://www.amazon.com/dp/B0HX3D9L2F",
+      "hardcover_url": "",
       "id": "the-missing-generation",
       "title": "The Missing Generation",
       "subtitle": "When AI Does the Work, Who Becomes the Expert?",
-      "status": "Coming soon",
+      "status": "Available on Amazon",
       "question": "When AI does the routine work, who becomes the expert?",
       "summary": "The routine work that AI now does was also where beginners learned to spot when something was wrong. This book follows one fictional bank as it discovers the expertise it is no longer forming, and gives leaders practical tools to rebuild that apprenticeship on purpose.",
       "cover": "/images/covers/the-missing-generation.webp",
