@@ -374,12 +374,15 @@ const paras=t=>String(t||'').split(/\n{2,}/).map(p=>`<p>${linkify(p)}</p>`).join
 let S,BK,UP,IN=[];
 const book=id=>BK.find(b=>b.id===id);
 const burl=b=>`/books/${b.id}/`;
-const TRI=()=>BK.filter(b=>b.series_number).sort((x,y)=>x.series_number-y.series_number);
+const NUMW=n=>['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'][n]||String(n);
+const TRI=()=>BK.filter(b=>b.series==='The Authority Trilogy'&&b.series_number).sort((x,y)=>x.series_number-y.series_number);
+const SER=b=>BK.filter(x=>x.series&&x.series===b.series&&x.series_number).sort((x,y)=>x.series_number-y.series_number);
+const grp=L=>{const k=b=>{const s=b.series?L.findIndex(x=>x.series===b.series):-1;return s>=0?s:L.indexOf(b)};return L.map((b,i)=>[b,i]).sort((a,c)=>(k(a[0])-k(c[0]))||((a[0].series_number||0)-(c[0].series_number||0))||(a[1]-c[1])).map(a=>a[0])};
 const sampleBtn=(b,cls='btn ghost')=>b.sample_url?`<a class="${cls}" href="#read/${b.id}" data-read="${b.id}">Read sample</a>`:'';
 const live=b=>/available|out now/i.test((b.status||'')+(b.release||''));
 const pill=b=>`<span class="pill${live(b)?' live':''}">${esc(b.status)}</span>`;
 const fmts=b=>[['kindle_url','Kindle'],['paperback_url','Paperback'],['hardcover_url','Hardcover']].filter(([k])=>b[k]).map(([,n])=>n).join(' · ');
-const card=b=>`<a class="book" href="${burl(b)}"><div class="cv"><img class="cover" loading="lazy" src="${b.cover}" alt="Cover of ${esc(b.title)}">${b.series_number?`<span class="ser">Book ${b.series_number}</span>`:''}</div><div class="t">${esc(b.title)}</div>${b.subtitle?`<div class="s">${esc(b.subtitle)}</div>`:''}<div class="f${live(b)?' on':''}">${live(b)?esc(fmts(b)):'Forthcoming'}</div></a>`;
+const card=b=>`<a class="book" href="${burl(b)}"><div class="cv"><img class="cover" loading="lazy" src="${b.cover}" alt="Cover of ${esc(b.title)}">${b.series_number?`<span class="ser">${b.series==='The Authority Trilogy'?'':esc(b.series.replace(/^The /,''))+' · '}Book ${b.series_number}</span>`:''}</div><div class="t">${esc(b.title)}</div>${b.subtitle?`<div class="s">${esc(b.subtitle)}</div>`:''}<div class="f${live(b)?' on':''}">${live(b)?esc(fmts(b)):'Forthcoming'}</div></a>`;
 const post=p=>{const b=book(p.book);return `<article><div class="meta">${fmt(p.date)} · ${esc(p.type)}${b?` · <a href="${burl(b)}">${esc(b.title)}</a>`:''}</div><h3>${esc(p.title)}</h3>${paras(p.body)}</article>`};
 const buy=b=>{const L=[['kindle_url','Kindle'],['paperback_url','Paperback'],['hardcover_url','Hardcover']].filter(([k])=>b[k]);
   return L.length?`<div class="buy">${L.map(([k,n],i)=>`<a class="btn${i?' ghost':''}" target="_blank" rel="noopener" href="${esc(b[k])}">Buy ${n}</a>`).join('')}</div>${(!b.hardcover_url&&/hardcover forthcoming/i.test(b.release||''))?'<p class="meta" style="margin:10px 0 0">Hardcover: forthcoming.</p>':''}`
@@ -403,7 +406,7 @@ function home(){
   </div></section>`:''}
 
   <section class="block cat"><div class="wrap">
-    <p class="eyebrow">The list</p><h2>Twelve books, one argument</h2>
+    <p class="eyebrow">The list</p><h2>${NUMW(BK.length)} books, one argument</h2>
     <p class="lede">Each title owns a single central question, so the books build on each other instead of repeating each other.</p>
     <div class="shead"><h3>Available now</h3><span>${BK.filter(live).length} titles</span></div>
     <div class="shelf">${BK.filter(live).map(card).join('')}</div>
@@ -439,7 +442,7 @@ function home(){
 const SHELVES=[['trilogy','The Authority Trilogy','Three books on who holds authority when machines decide, act and spend.'],['buyers','For AI buyers and investors','How to tell AI offers apart, where advantage moves, and what to believe before you commit capital.'],['leaders','For leaders and teams','Leading people, judgement and shared meaning when capable tools change who needs whom.'],['sellers','For enterprise sellers','Turning a successful pilot into a decision the institution can stand behind.'],['start','Start here: AI literacy','What every professional needs to understand about AI to choose well.']];
 const shelfName=k=>(SHELVES.find(s=>s[0]===k)||[])[1]||'';
 function books(){const A=BK.filter(live),F=BK.filter(b=>!live(b));
-  const rows=SHELVES.map(([k,n,d])=>{const L=A.filter(b=>b.shelf===k).sort((x,y)=>k==='trilogy'?(x.series_number-y.series_number):0);return L.length?`<div class="shead"><h3>${esc(n)}</h3><span>${L.length} ${L.length===1?'title':'titles'}</span></div><p class="meta sdesc">${esc(d)}</p><div class="shelf">${L.map(card).join('')}</div>`:''}).join('');
+  const rows=SHELVES.map(([k,n,d])=>{const L=grp(A.filter(b=>b.shelf===k));return L.length?`<div class="shead"><h3>${esc(n)}</h3><span>${L.length} ${L.length===1?'title':'titles'}</span></div><p class="meta sdesc">${esc(d)}</p><div class="shelf">${L.map(card).join('')}</div>`:''}).join('');
   const other=A.filter(b=>!SHELVES.some(s=>s[0]===b.shelf));
   return `<section class="block cat"><div class="wrap"><p class="eyebrow">The list</p><h2>Books</h2>
   <p class="lede">${BK.length} books, one argument: how institutions keep authority, capital and judgement under control when machines can decide, act and spend.</p>
@@ -456,7 +459,7 @@ function bookPage(id){
    <div class="bookgrid">
     <div class="bcover"><img class="cover" src="${b.cover}" alt="Cover of ${esc(b.title)}"></div>
     <div class="binfo">
-     <p class="kicker">${b.series_number?`${esc(b.series)} · Book ${b.series_number} of 3`:(on?(shelfName(b.shelf)||'Available now'):'Forthcoming')}</p>
+     <p class="kicker">${b.series_number?`${esc(b.series)} · Book ${b.series_number} of ${SER(b).length}`:(on?(shelfName(b.shelf)||'Available now'):'Forthcoming')}</p>
      <h1>${esc(b.title)}</h1>${b.subtitle?`<p class="sub">${esc(b.subtitle)}</p>`:''}
      <p class="by">Uttaran Chakrabarti</p>
      ${on?`<div class="buybox"><span class="lbl">Buy on Amazon</span><div class="buy">${L.map(([k,n],j)=>`<a class="btn${j?' ghost':''}" target="_blank" rel="noopener" href="${esc(b[k])}">${n}</a>`).join('')}</div>${(()=>{const f=[];if(!b.paperback_url&&/paperback/i.test(b.release||'')&&/forthcoming/i.test(b.release||''))f.push('Paperback');if(!b.hardcover_url&&/hardcover/i.test(b.release||'')&&/forthcoming/i.test(b.release||''))f.push('Hardcover');return f.length?'<p class="alt">'+f.join(' and ')+': forthcoming.</p>':''})()}${b.bn_url?`<p class="alt">Also at <a href="${esc(b.bn_url)}" target="_blank" rel="noopener">Barnes &amp; Noble</a></p>`:''}</div>`
@@ -468,7 +471,7 @@ function bookPage(id){
      <dl class="facts"><div><dt>Formats</dt><dd>${on?esc(L.map(([,n])=>n).join(', ')):'Forthcoming'}</dd></div><div><dt>Publisher</dt><dd>Writ &amp; Ledger Books</dd></div>${b.isbn?`<div><dt>ISBN (paperback)</dt><dd>${esc(b.isbn)}</dd></div>`:''}${b.series_number?`<div><dt>Series</dt><dd>${esc(b.series)}, Book ${b.series_number}</dd></div>`:''}</dl>
     </div>
    </div>
-   ${b.series_number?(()=>{const T=TRI(),n=T.find(x=>x.series_number==b.series_number+1),p=T.find(x=>x.series_number==b.series_number-1);return `<section class="bsec trinav"><div class="shead"><h3>The Authority Trilogy</h3><span>Book ${b.series_number} of 3</span></div><div class="tn">${p?`<a href="${burl(p)}"><span>&larr; Book ${p.series_number}</span>${esc(p.title)}</a>`:'<span></span>'}${n?`<a class="nx" href="${burl(n)}"><span>Next: Book ${n.series_number} &rarr;</span>${esc(n.title)}</a>`:''}</div></section>`})():''}
+   ${b.series_number?(()=>{const T=SER(b),n=T.find(x=>x.series_number==b.series_number+1),p=T.find(x=>x.series_number==b.series_number-1);return `<section class="bsec trinav"><div class="shead"><h3>${esc(b.series)}</h3><span>Book ${b.series_number} of ${T.length}</span></div><div class="tn">${p?`<a href="${burl(p)}"><span>&larr; Book ${p.series_number}</span>${esc(p.title)}</a>`:'<span></span>'}${n?`<a class="nx" href="${burl(n)}"><span>Next: Book ${n.series_number} &rarr;</span>${esc(n.title)}</a>`:''}</div></section>`})():''}
    ${(()=>{const R=IN.filter(a=>(a.books||[]).includes(id));return R.length?`<section class="bsec"><div class="shead"><h3>Insights on this book</h3><span>${R.length}</span></div><div class="igrid" style="margin-top:22px">${R.map(icard).join('')}</div></section>`:''})()}
    <section class="bsec"><div class="shead"><h3>Updates and corrections</h3><span>${mine.length||'None yet'}</span></div><div class="feed">${mine.map(post).join('')||'<p class="meta" style="padding:22px 0">No updates posted for this book yet. Corrections, when there are any, will be dated here.</p>'}</div></section>
    ${more.length?`<section class="bsec cat"><div class="shead"><h3>More from the list</h3><a href="#/books" class="all">All books &rarr;</a></div><div class="shelf">${more.map(card).join('')}</div></section>`:''}
@@ -568,8 +571,8 @@ function about(){return `<section class="block abt"><div class="wrap">
   <div class="shead"><h3>The author</h3><span></span></div>
   <div class="author2"><img src="/images/author.jpg" alt="Uttaran Chakrabarti" class="aphoto" loading="lazy">
    <div><h3>${esc(S.author)}</h3>
-   <p>${esc(S.author)} has spent more than twenty years working where technology meets the economics of large, highly regulated institutions. At Amazon Web Services he works with investment firms, banks and their portfolio companies on the practical adoption of cloud, data and artificial intelligence, from early experiments to systems trusted with real decisions. Before that he led AWS work with power and utility companies, an industry where reliability, regulation and public accountability shape every technology decision, and earlier, at Cisco, he spent years with financial services institutions, leading digital transformation across their businesses. He holds a Master of Technology Management from Stevens Institute of Technology and completed the Executive Management Program in Digital Transformation at Harvard Business School.</p>
-   <p>Across those industries, and as AI moved from answering questions to taking actions, he became less interested in what a new technology could do than in what it quietly changed inside an organization: who decides, who is allowed to act, and who answers when something goes wrong. That question runs through all of his books, from The Authority Trilogy, <i>Manufactured Value</i>, <i>Who Authorised This?</i> and <i>When Capital Acts</i>, to nine further titles on AI, evidence and institutional judgement.</p>
+   <p>${esc(S.author)} has spent more than twenty years working where technology meets the economics of large, highly regulated institutions. At Amazon Web Services he works with investment firms, banks and their portfolio companies on the practical adoption of cloud, data and artificial intelligence, from early experiments to systems trusted with real decisions. Before that he led AWS work with power and utility companies, an industry where reliability, regulation and public accountability shape every technology decision, and earlier, at Cisco, he spent years with financial services institutions, leading digital transformation across their businesses. He holds an MS in Technology Management from Stevens Institute of Technology and completed the Executive Management Program in Digital Transformation at Harvard Business School.</p>
+   <p>Across those industries, and as AI moved from answering questions to taking actions, he became less interested in what a new technology could do than in what it quietly changed inside an organization: who decides, who is allowed to act, and who answers when something goes wrong. That question runs through all of his books, from The Authority Trilogy, <i>Manufactured Value</i>, <i>Who Authorised This?</i> and <i>When Capital Acts</i>, to ${NUMW(BK.length-3).toLowerCase()} further titles on AI, evidence and institutional judgement.</p>
    <p>He is a musician, motorcyclist and golfer, and lives in New Jersey with his family.</p>
    <p class="meta">The books are written in a personal capacity and are independent of any employer.</p>
    <p><a class="btn ghost" href="#/contact">Get in touch</a> <a class="btn ghost" href="/books/">See the books</a></p></div>

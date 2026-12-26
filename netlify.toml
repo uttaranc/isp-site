@@ -57,3 +57,18 @@
   for = "/machine-lab/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+[[redirects]]
+  from = "/practice-lab"
+  to = "/practice-lab/index.html"
+  status = 200
+
+[[headers]]
+  for = "/practice-lab"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/practice-lab/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

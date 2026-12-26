@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="google-site-verification" content="CMsauJpPin-QZX_3auLSwVO_R8ObhvV9MQQr7pQ1qhg" /><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Laboratory · Managing the Agentic Workforce · Writ &amp; Ledger Books</title>
+<meta name="description" content="The practice laboratory for Managing the Agentic Workforce.">
+<link rel="canonical" href="https://writandledgerbooks.com/machine-lab/">
+
+<link rel="icon" href="/images/favicon.png">
+<style>
+:root{--paper:#fbfaf7;--ink:#1c1b19;--muted:#5c5852;--rule:#d9d4ca;--accent:#7a2e1f;--soft:#f3e9e4;--serif:Georgia,"Iowan Old Style","Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 48px}
+header{padding:28px 0 16px;border-bottom:2px solid var(--ink)}header img{display:block;width:min(420px,100%);height:auto}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px}nav a{font:14px var(--sans);color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding:2px 0}
+nav a.on{font-weight:600;border-color:var(--accent)}
+a{color:var(--accent)}section{border-top:1px solid var(--rule);padding:32px 0}section.hero{border:0;padding:40px 0 32px}
+h2{font:400 30px/1.2 var(--serif);margin:0 0 8px}.meta{font:13px var(--sans);color:var(--muted)}
+.lead{font:400 clamp(26px,5vw,40px)/1.2 var(--serif);margin:0;max-width:760px}.body{font:17px/1.6 var(--serif);max-width:680px}
+article{padding:22px 0;border-bottom:1px solid var(--rule)}article h3{font:400 22px/1.3 var(--serif);margin:6px 0 8px}
+ol.list{list-style:none;padding:0;margin:0}ol.list li{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+ol.list a{font:19px var(--serif);flex:1;text-decoration:none}
+.cover{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:16px}
+.card{display:block;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:20px;text-decoration:none;color:var(--ink)}
+.card .t{font:21px/1.25 var(--serif);margin:6px 0 4px}.sub{font:italic 15px var(--serif);color:var(--muted)}
+.book{display:flex;gap:32px;flex-wrap:wrap;margin-top:16px}.q{font:19px/1.5 var(--serif);border-left:3px solid var(--accent);padding-left:16px;margin:24px 0;max-width:680px}
+.btn{display:inline-block;padding:8px 16px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:4px;font:600 14px var(--sans);text-decoration:none;cursor:pointer}
+.ghost{background:transparent;color:var(--accent)}
+label{display:block;font:600 13px var(--sans);color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--rule);border-radius:4px;font:15px var(--sans);color:var(--ink);background:#fff}
+.f{margin-bottom:14px}.news{background:var(--soft);padding:28px 24px;border-radius:4px;margin-top:32px;border:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font:13px var(--sans);color:var(--muted)}
+.view{display:none}.view.on{display:block}.hp{display:none}
+
+.src table{border-collapse:collapse;width:100%;font:13px/1.45 var(--sans);margin:12px 0 28px}
+.src th,.src td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+.src th{font-weight:600;color:var(--muted);background:#f6f3ee}
+.src td a{word-break:break-all}.src h1{font:400 34px/1.2 var(--serif);margin:28px 0 8px}
+.src h2{font:400 26px/1.25 var(--serif);margin:36px 0 8px;border-top:1px solid var(--rule);padding-top:24px}
+.src h3{font:600 15px var(--sans);margin:22px 0 4px}.src p,.src li{font:16px/1.6 var(--serif);max-width:760px}
+.tw{overflow-x:auto}
+.tk h1{font:400 clamp(30px,5vw,44px)/1.15 var(--serif);margin:24px 0 6px}.tk h2{margin-top:32px}.tk .body p,.tk .body li{font:17px/1.6 var(--serif)}.tk ul{padding-left:20px;max-width:680px}.tk li{margin:8px 0}.dl{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}.files{list-style:none;padding:0;max-width:680px}.files li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding:10px 0;font:16px var(--sans)}.files .s{color:var(--muted);white-space:nowrap}.note{background:var(--soft);padding:16px 20px;border-radius:4px;max-width:680px;font:15px/1.55 var(--sans);color:var(--ink)}
+.lab pre{background:#f6f3ee;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;overflow-x:auto;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;max-width:760px}.lab code{font:0.92em ui-monospace,Menlo,Consolas,monospace}.lab pre code{font:inherit}.lab blockquote{margin:0;max-width:760px}</style><meta name="robots" content="noindex, nofollow">
+</head><body><div class="wrap">
+<header><a href="/#/"><img src="/images/mark.jpg" style="height:36px;width:auto" alt="Writ &amp; Ledger"></a>
+<nav><a href="/#/">Home</a><a href="/#/books">Books</a><a href="/#/updates">Updates</a><a href="/#/contact">Contact &amp; press</a></nav></header>
+<main class="src lab"><h1>Practice laboratory for <em>Managing the Agentic Workforce</em></h1>
+<h2>The practice laboratory</h2>
+<p><em>Managing the Agentic Workforce: Leading People and Agents as One Team</em> follows Frances Arden and Hana Liu through one year at Kellbrook Partners, as their team takes on two agents for a freight client. The practice laboratory lets you make the management decisions in that story yourself and see what follows from them.</p>
+<p>It holds the management logic of each chapter, a set of simulated agents, an exercise for each chapter and the automated tests that check them. Every figure in the book comes from these exercises.</p>
+<p>The laboratory is optional. The book is complete without it, and you do not need to write code to use the book or its tools.</p>
+<h2>Download</h2>
+<p><a href="/practice-lab/maw-practice-lab-v1.0.zip"><strong>Download maw-practice-lab-v1.0.zip</strong></a> (0.5 MB, release <code>book-v1.0</code>, matches the first edition, 2027)</p>
+<p>SHA-256: <code>bcd8d3fc3140d5525f9fd6b9317cd5f05eb0fac749fd569be1ebe173f1fdf8a1</code></p>
+<h2>What you need</h2>
+<ul>
+<li>Python 3.11 or later</li>
+<li>Nothing else: no other packages, no AI account, no subscription and no internet connection</li>
+</ul>
+<p>The simulated agents behave the same way every time, so anyone who makes the same choices sees the same results.</p>
+<h2>How to run it</h2>
+<ol>
+<li>Download and unzip the file.</li>
+<li>Open a terminal in the <code>maw-practice-lab-v1.0</code> folder.</li>
+<li>Run a chapter's exercise, for example:</li>
+</ol>
+<pre><code>python3 -m exercises.ch01_inventory
+</code></pre>
+<ol>
+<li>To check that everything works, run the tests:</li>
+</ol>
+<pre><code>python3 -m unittest discover -s tests -t .
+</code></pre>
+<p>Expected: 709 tests, all passing.</p>
+<p>Each exercise explains, at the top of its file, which decisions it asks you to make.</p>
+<h2>The exercises</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>Run</th>
+<th>What it lets you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Your New Workforce</td>
+<td><code>exercises.ch01_inventory</code></td>
+<td>List everything automated that touches the team, and give each entry an owner and a reviewer</td>
+</tr>
+<tr>
+<td>2 What to Delegate to an Agent</td>
+<td><code>exercises.ch02_delegation</code></td>
+<td>Decide which tasks to hand to an agent, and time the work first</td>
+</tr>
+<tr>
+<td>3 Designing the Agentic Team</td>
+<td><code>exercises.ch03_workmap</code></td>
+<td>Map who carries each handoff and check whether the reviewers' hours fit</td>
+</tr>
+<tr>
+<td>4 Onboarding an Agent</td>
+<td><code>exercises.ch04_onboarding</code></td>
+<td>Write a mandate, test the agent and see where the stopped work lands</td>
+</tr>
+<tr>
+<td>5 Setting Goals and Expectations</td>
+<td><code>exercises.ch05_objectives</code></td>
+<td>Set an agent's objectives and see what a single target invites</td>
+</tr>
+<tr>
+<td>6 The Agent Performance Review</td>
+<td><code>exercises.ch06_review</code></td>
+<td>Review two agents on separate measures, with no composite score</td>
+</tr>
+<tr>
+<td>7 Coaching an Agent</td>
+<td><code>exercises.ch07_changes</code></td>
+<td>Respond to an outside model update: accept, restrict, re-test or pause</td>
+</tr>
+<tr>
+<td>8 When an Agent Gets It Wrong</td>
+<td><code>exercises.ch08_incidents</code></td>
+<td>Handle an incident: keep, restrict or suspend, and when to tell the client</td>
+</tr>
+<tr>
+<td>9 The Hybrid Team Meeting</td>
+<td><code>exercises.ch09_review</code></td>
+<td>Run the weekly review of who is carrying the checking</td>
+</tr>
+<tr>
+<td>10 When Humans and Agents Disagree</td>
+<td><code>exercises.ch10_disagreement</code></td>
+<td>Settle a disagreement between a person and an agent, and decide who does the analysis</td>
+</tr>
+<tr>
+<td>11 Developing People in an Agentic Workforce</td>
+<td>none</td>
+<td>No exercise, by design</td>
+</tr>
+<tr>
+<td>12 Trust, Authority and Accountability</td>
+<td><code>exercises.ch12_authority</code></td>
+<td>Decide whether to widen, keep or narrow an agent's authority, and on what evidence</td>
+</tr>
+<tr>
+<td>13 The Economics of Your Agentic Team</td>
+<td><code>exercises.ch13_economics</code></td>
+<td>Show where the time went and what it achieved</td>
+</tr>
+<tr>
+<td>14 Scaling Without Losing Control</td>
+<td><code>exercises.ch14_portfolio</code></td>
+<td>Retire an agent safely across a firm-wide portfolio</td>
+</tr>
+<tr>
+<td>15 Your First 90 Days as an Agentic Manager</td>
+<td><code>exercises.ch15_first_90_days</code></td>
+<td>Make nine decisions and the day-90 decision, in three different worlds</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Versions and corrections</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Release</th>
+<th>Matches</th>
+<th>Date</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>book-v1.0</td>
+<td>First edition, 2027</td>
+<td>2027</td>
+<td>First public release</td>
+</tr>
+</tbody>
+</table></div>
+<p>Corrections to the laboratory will be listed here.</p>
+<h2>Terms of use</h2>
+<p>The laboratory is free to download, run, study and modify for your own learning, and to use in teaching and training. It may not be sold, included in a commercial product or redistributed without written permission; to share it, point people to this page. It is provided as is, without warranty. It is educational and illustrative software, not production software; it does not monitor or control real agents and must not be used to make decisions about real people, systems or organizations. All people, organizations, agents and figures in it are fictional. The full terms are in <code>TERMS.md</code> inside the download.</p>
+<h2>The book</h2>
+<p><em>Managing the Agentic Workforce: Leading People and Agents as One Team</em>, by Uttaran Chakrabarti. The practical companion to <em>When People Need You Less</em>. Writ &amp; Ledger Books. See it at <a href="/books/managing-the-agentic-workforce/">writandledgerbooks.com/books/managing-the-agentic-workforce</a>.</p></main>
+<footer>© 2026 Uttaran Chakrabarti. Writ &amp; Ledger Books. Practice laboratory for <em>Managing the Agentic Workforce</em>.</footer></div>
+<script>
+(function(){try{fetch('/data/site.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).then(function(s){try{if(s&&s.ga_id&&!window.gtag){var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id='+s.ga_id;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',s.ga_id)}}catch(e){}}).catch(function(){});
+document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('[data-dl]');if(a&&window.gtag)gtag('event','lab_download',{file:a.getAttribute('data-dl')})}catch(_){}});}catch(e){}})();
+</script>
+</body></html>
